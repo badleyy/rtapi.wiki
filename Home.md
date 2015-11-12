@@ -16,21 +16,6 @@ count - the number of results in the data response
 total - the total number of elements that exists ( most useful for skip take )
 data - the data in json format 
 ```
-## Authentication
-
-RTAPI uses JWT for authenication
-
-When you authenticate with the site, you will receive a jwt token
-
-```
-{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9hdXRoIiwiaWF0IjoiMTQ0NjkxMzc3NSIsImV4cCI6IjE0NDY5MTczNzUiLCJuYmYiOiIxNDQ2OTEzNzc1IiwianRpIjoiZmEzOWVlNzhiMDk2MmY3M2NkODY5NzI2NmViNTYyZmEifQ.9-xrrJkiFqqWgwxBDqJwIBRB4125yK_CVHbCGXqJ4Rk"}
-```
-
-You will use that token in the `token` parameter for future requets. That token is valid for a single request. In the response you will get another token in the `Authorization` field of the header.
-
-```
-Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9wcm9kdWN0cyIsImlhdCI6IjE0NDY5MTM5NjgiLCJleHAiOiIxNDQ2OTE3NTk3IiwibmJmIjoiMTQ0NjkxMzk5NyIsImp0aSI6ImJjZmRhMjhmNDM4YmRiNzdlMWRkYmM1ZjNiZGY2NjQ2In0.ASFzlLei2V_gekN_Niq8zsF5ZTBFR7jLELGdncZZS0U
-```
 
 ## Requests
 
