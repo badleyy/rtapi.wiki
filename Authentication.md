@@ -1,7 +1,8 @@
 Consumers of the api can use cookie-based authentication using the `auth` endpoint.
 
-
 ## Cookie based Auth
+
+Cookie based authentication is used by the [rtui](https://github.com/badleyy/rtui) browser-side single page application. Third party developers and native applications should use the token based authentication methods instead.
 
 ### GET /auth
 
@@ -42,3 +43,9 @@ HTTP/1.1 200 OK
   "full_name": "...."
 }
 ```
+
+
+## Token based authentication
+
+
+... TODO ...
