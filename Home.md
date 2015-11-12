@@ -1,0 +1,1 @@
+RTAPI is the server-side REST api of the raft raffle platform.
