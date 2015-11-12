@@ -23,7 +23,7 @@ HTTP/1.1 200 OK
 {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9hdXRoIiwiaWF0IjoiMTQ0NjkxMzc3NSIsImV4cCI6IjE0NDY5MTczNzUiLCJuYmYiOiIxNDQ2OTEzNzc1IiwianRpIjoiZmEzOWVlNzhiMDk2MmY3M2NkODY5NzI2NmViNTYyZmEifQ.9-xrrJkiFqqWgwxBDqJwIBRB4125yK_CVHbCGXqJ4Rk"}
 ```
 
-## Authorization
+### Authorization
 
 You will use that token in the `token` parameter for future requests that require authorization. That token is valid for a single request. In the response you will get another token in the `Authorization` field of the header.
 
