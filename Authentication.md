@@ -1,51 +1,38 @@
-Consumers of the api can use cookie-based authentication using the `auth` endpoint.
+## Token based authentication
 
-## Cookie based Auth
+RTAPI uses JWT tokens to authenticate the request.
 
-Cookie based authentication is used by the [rtui](https://github.com/badleyy/rtui) browser-side single page application. Third party developers and native applications should use the token based authentication methods instead.
+### Authenication
 
-### GET /auth
-
-To get the current user's information, consumers should make a `GET` request against the `auth` endpoint using the session token they have available.
-
-**response**
-```
-HTTP/1.1 200 OK
-
-{
-  "username": "example",
-  "email": "user@example.com",
-  "last_login": "....",
-  "full_name": "...."
-}
-```
-
-### POST /Auth
-
-In order for consumers of the api to get a session cookie, they need to send a `POST` request against the `auth` endpoint with the email and password of the user logging in.
+In order for consumers of the api to get a jwt token, they need to send a `POST` request against the `auth` endpoint with the email and password of the user logging in.
 
 **request**
 ```
-{
-  "email": "user@example.com",
-  "password": "user@example.com"
-}
+POST /auth HTTP/1.1
+HOST: www.raft.com
+...
+...
+username=bakeshow&password=bakeshow
 ```
 
 **response**
 ```
 HTTP/1.1 200 OK
-
-{
-  "username": "example",
-  "email": "user@example.com",
-  "last_login": "....",
-  "full_name": "...."
-}
+...
+...
+{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9hdXRoIiwiaWF0IjoiMTQ0NjkxMzc3NSIsImV4cCI6IjE0NDY5MTczNzUiLCJuYmYiOiIxNDQ2OTEzNzc1IiwianRpIjoiZmEzOWVlNzhiMDk2MmY3M2NkODY5NzI2NmViNTYyZmEifQ.9-xrrJkiFqqWgwxBDqJwIBRB4125yK_CVHbCGXqJ4Rk"}
 ```
 
+## Authorization
 
-## Token based authentication
+You will use that token in the `token` parameter for future requests that require authorization. That token is valid for a single request. In the response you will get another token in the `Authorization` field of the header.
 
+```
+http://www.raft.com/products?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9hdXRoIiwiaWF0IjoiMTQ0NjkxMzg4MiIsImV4cCI6IjE0NDY5MTc0ODIiLCJuYmYiOiIxNDQ2OTEzODgyIiwianRpIjoiMDg2YmU0NTQwMzFlNDM4NjE5NzBjNjY5NTJkNzJkNzgifQ.D4ish_G1v-CCJ0pD3GM7bYj2NC00TGC3jqFAWsb8o4Y
+```
 
-... TODO ...
+The token will only be valid for 1 request. You will receive another token in the `Authorization` field of the response header
+
+```
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9wcm9kdWN0cyIsImlhdCI6IjE0NDY5MTM5NjgiLCJleHAiOiIxNDQ2OTE3NTk3IiwibmJmIjoiMTQ0NjkxMzk5NyIsImp0aSI6ImJjZmRhMjhmNDM4YmRiNzdlMWRkYmM1ZjNiZGY2NjQ2In0.ASFzlLei2V_gekN_Niq8zsF5ZTBFR7jLELGdncZZS0U
+```
