@@ -6,6 +6,7 @@ Consumers of the api can use cookie-based authentication using the `auth` endpoi
 To get the current user's information, consumers should make a `GET` request against the `auth` endpoint using the session token they have available.
 
 **response**
+```
 HTTP/1.1 200 OK
 
 {
@@ -14,6 +15,7 @@ HTTP/1.1 200 OK
   "last_login": "....",
   "full_name": "...."
 }
+```
 
 ## POST /Auth
 
@@ -28,6 +30,7 @@ In order for consumers of the api to get a session cookie, they need to send a `
 ```
 
 **response**
+```
 HTTP/1.1 200 OK
 
 {
@@ -36,3 +39,4 @@ HTTP/1.1 200 OK
   "last_login": "....",
   "full_name": "...."
 }
+```
