@@ -38,7 +38,7 @@ see [authentication](https://github.com/badleyy/rtapi/wiki/Authentication).
 
 ## `User`
 
-#### `GET /user/:id`
+#### `GET /users/:id`
 
 Gets the user's account information.
 
@@ -56,7 +56,7 @@ none
 
 *request*
 ```
-GET /user/1
+GET /users/1
 ```
 
 *response*
