@@ -163,6 +163,6 @@ HTTP/1.1 200 OK
 }
 ```
 
-#### `POST /ticket/:id`
+#### `DELETE/ticket/:id`
 
 ...
