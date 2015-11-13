@@ -24,15 +24,15 @@ count | the number of results in the data response
 total | the total number of elements that exists ( most useful for skip take )
 data | the data in json format
 
-## Requests
+## Endpoints
 
 The majority of requests made against the api should use `ContentType: application/json.`
 
-**Register**
+### `Register`
 
 see [registration](http://google.com).
 
-**Auth**
+### `Auth`
 
 see [auth](http://google.com).
 
