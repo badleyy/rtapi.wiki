@@ -16,33 +16,25 @@ RTAPI uses a standardized response data structure:
 }
 ```
 
-```
-status - "success" or "failure"
-message - the error message if one exists
-count - the number of results in the data response
-total - the total number of elements that exists ( most useful for skip take )
-data - the data in json format 
-```
+key | notes
+----- | -----
+status | "success" or "failure"
+message | the error message if one exists
+count | the number of results in the data response
+total | the total number of elements that exists ( most useful for skip take )
+data | the data in json format
 
 ## Requests
 
 The majority of requests made against the api should use `ContentType: application/json.`
 
 **Register**
-```
-POST - http://www.raft.com/register - register the user
 
-Parameters:
-firstName, lastName, emailAddress, username, password
-```
+see [registration](http://google.com).
 
 **Auth**
-```
-GET - www.raft.com/auth - authenticates the user with the site
 
-Parameters:
-username, password
-```
+see [auth](http://google.com).
 
 **Users**
 ```
