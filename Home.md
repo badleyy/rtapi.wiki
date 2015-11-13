@@ -70,7 +70,7 @@ GET /users/1
 }
 ```
 
-#### `GET /user/:id/products`
+#### `GET /users/:id/products`
 
 Gets a specific user's product listings.
 
@@ -95,7 +95,7 @@ take | the amount of records to rerturn
 
 *request*
 ```
-GET /user/1
+GET /users/1
 ```
 
 *response*
