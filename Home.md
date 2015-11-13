@@ -28,15 +28,15 @@ data | the data in json format
 
 The majority of requests made against the api should use `ContentType: application/json.`
 
-### `Register`
+## `Register`
 
 see [registration](https://github.com/badleyy/rtapi/wiki/Registration).
 
-### `Auth`
+## `Auth`
 
 see [authentication](https://github.com/badleyy/rtapi/wiki/Authentication).
 
-### `User`
+## `User`
 
 #### `GET /user/:id`
 
@@ -44,7 +44,13 @@ Gets the user's account information.
 
 **url parameters**
 
-1. `id` - the id of the user
+name | notes
+----- | -----
+id | the id of the user
+
+**query parameters**
+
+none
 
 **example**
 
@@ -68,32 +74,95 @@ GET /user/1
 
 Gets a specific user's product listings.
 
-**Products**
-```
-GET - www.raft.com/products - Gets all available products
+## Products
 
-Parameters
-skip, take, token
+Products are the items that users post to create raffles.
+
+### `GET /products`
+
+**url parameters**
+
+none
+
+**query parameters**
+
+name | notes
+----- | -----
+skip | the amount of records to "skip"
+take | the amount of records to rerturn
+
+**example**
+
+*request*
+```
+GET /user/1
 ```
 
+*response*
 ```
-GET - www.raft.com/products/{product_id} - Gets the specific product information
-
-Parameters
-product_id, token
-```
-
-**Tickets**
-```
-POST - www.raft.com/tickets - purchase a ticket
-
-Parameters
-raffle_id, token
+{
+  "data": {
+    "id": 1,
+    "username": "bob",
+    "email": "bob@example.com"
+  }
+}
 ```
 
-```
-POST - www.raft.com/ticket/{ticket_id} - refunds a ticket
+### `GET /products/:id`
 
-Parameters
-ticket_id, token
+Gets information about a single product.
+
+**url parameters**
+
+name | notes
+----- | -----
+id | the id of the product
+
+**query parameters**
+
+name | notes
+----- | -----
+token | ....
+
+
+## Tickets
+
+
+#### `POST /tickets`
+
+Creates a new ticket for a given product raffle.
+
+**body parameters**
+
+name | required | notes
+----- | ----- | -----
+raffle_id | yes | this is the raffle id
+
+**example**
+
+*request*
+
 ```
+POST /tickets
+
+{
+  "raffle_id": "2166"
+}
+```
+
+*response*
+
+```
+HTTP/1.1 200 OK
+
+{ 
+  "data": {
+    "id": 123
+  }
+}
+```
+
+#### `POST /ticket/:id`
+
+...
