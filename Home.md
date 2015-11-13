@@ -42,7 +42,7 @@ see [authentication](https://github.com/badleyy/rtapi/wiki/Authentication).
 
 Gets the user's account information.
 
-**url parameters*
+**url parameters**
 
 1. `id` - the id of the user
 
