@@ -30,26 +30,43 @@ The majority of requests made against the api should use `ContentType: applicati
 
 ### `Register`
 
-see [registration](http://google.com).
+see [registration](https://github.com/badleyy/rtapi/wiki/Registration).
 
 ### `Auth`
 
-see [auth](http://google.com).
+see [authentication](https://github.com/badleyy/rtapi/wiki/Authentication).
 
-**Users**
-```
-GET - www.raft.com/user/products  - Gets the products for the account
+### `User`
 
-Parameters
-token
+#### `GET /user/:id`
+
+Gets the user's account information.
+
+**url parameters*
+
+1. `id` - the id of the user
+
+**example**
+
+*request*
+```
+GET /user/1
 ```
 
+*response*
 ```
-GET - www.raft.com/user - Gets the Users account information
+{
+  "data": {
+    "id": 1,
+    "username": "bob",
+    "email": "bob@example.com"
+  }
+}
+```
 
-Parameters
-token
-```
+#### `GET /user/:id/products`
+
+Gets a specific user's product listings.
 
 **Products**
 ```
