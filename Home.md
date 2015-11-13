@@ -6,7 +6,14 @@ RTAPI is the server-side REST api of the raft raffle platform.
 RTAPI uses a standardized response data structure:
 
 ```
-{"status":{status},"message":{message},"count":{count},"total":{total},"data":{data}}
+{
+  "status": <string>,
+  "message": <string>,
+  "count": <number>,
+  "total": <number>,
+  "data": {
+  }
+}
 ```
 
 ```
