@@ -1,3 +1,22 @@
+## Cookie based authenciation
+
+### Authenication
+
+Make a post request to the following api endpoint
+
+```
+POST /authc HTTP/1.1
+Host: www.raft.com
+
+username=bakeshow&password=bakeshow
+```
+
+To log the user out of the application make a request to
+
+```
+/logout
+```
+
 ## Token based authentication
 
 RTAPI uses JWT tokens to authenticate the request.
@@ -8,7 +27,7 @@ In order for consumers of the api to get a jwt token, they need to send a `POST`
 
 **request**
 ```
-POST /auth HTTP/1.1
+POST /autht HTTP/1.1
 HOST: www.raft.com
 ...
 ...
@@ -35,4 +54,6 @@ The token will only be valid for 1 request. You will receive another token in th
 
 ```
 Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaXNzIjoiaHR0cDpcL1wvMTkyLjE2OC4wLjEzXC9wcm9kdWN0cyIsImlhdCI6IjE0NDY5MTM5NjgiLCJleHAiOiIxNDQ2OTE3NTk3IiwibmJmIjoiMTQ0NjkxMzk5NyIsImp0aSI6ImJjZmRhMjhmNDM4YmRiNzdlMWRkYmM1ZjNiZGY2NjQ2In0.ASFzlLei2V_gekN_Niq8zsF5ZTBFR7jLELGdncZZS0U
+
+
 ```
